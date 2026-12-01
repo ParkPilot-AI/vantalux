@@ -63,6 +63,66 @@
   }
 
   /* ---------------------------------------------------------------------
+     Showcase hotspots (x/y are % of the photograph)
+     --------------------------------------------------------------------- */
+  const HOTSPOTS = [
+    { x: 38, y: 11, title: 'Coffered Starlight Ceiling',
+      body: 'Fibre-optic starfield set into acoustically absorptive panels, framed by tiered coffers with concealed warm-white cove lighting that fades to zero on the opening frame.',
+      spec: '2,400 FIBRES · 2700K COVE · DMX DIMMING' },
+    { x: 88, y: 8, title: 'Laser Projection',
+      body: 'Native 4K laser projector housed in a ventilated, acoustically sealed hush box so the fan noise never reaches the seats. Dynamic tone mapping is calibrated to this screen.',
+      spec: '4K NATIVE · 5,000 LM · HUSH BOX < NC-15' },
+    { x: 30, y: 43, title: 'Acoustically Transparent Screen',
+      body: 'A micro-perforated 2.39:1 screen with the left, centre and right speakers and front subwoofers behind it, so sound comes from the picture itself.',
+      spec: '150" · 2.39:1 · GAIN 1.0 · MICRO-PERF' },
+    { x: 66, y: 39, title: 'Fabric Acoustic Architecture',
+      body: 'Tensioned-fabric panels of mixed depth hide surround speakers, broadband absorbers and diffusers. Every panel is placed from the RT60 model, and none is decorative.',
+      spec: 'RT60 0.25 s · NRC 0.95 · HIDDEN SURROUNDS' },
+    { x: 47, y: 72, title: 'Tiered Seating Geometry',
+      body: 'The riser height is calculated so every row has a clear eye line over the row in front. Recliners are spaced for knee clearance at full recline.',
+      spec: 'RISER 450 mm · 36° VIEWING ANGLE' },
+    { x: 65, y: 90, title: 'In-Seat Control',
+      body: 'Each lounge position has a discreet touch panel running the Crestron scenes: lights, volume and service call. Cupholders are lit in brushed bronze.',
+      spec: 'CRESTRON · PER-SEAT SCENES' },
+    { x: 13, y: 84, title: 'Concealed Step Lighting',
+      body: 'LED channels set into walnut nosings keep the aisle and riser steps safely lit without putting a single stray lumen on the screen.',
+      spec: '< 1 LUX AT SCREEN · WALNUT NOSINGS' }
+  ];
+
+  const hsWrap = $('[data-hotspots]');
+  if (hsWrap) {
+    const pad = n => String(n).padStart(2, '0');
+    const hsEls = HOTSPOTS.map((h, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'hotspot';
+      b.style.left = h.x + '%';
+      b.style.top = h.y + '%';
+      b.setAttribute('aria-label', `${i + 1}: ${h.title}`);
+      b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = `<span aria-hidden="true">${i + 1}</span>`;
+      b.addEventListener('click', () => showHotspot(i));
+      hsWrap.appendChild(b);
+      return b;
+    });
+    const panelEl = $('.showcase__panel');
+    let hsIndex = 0;
+    function showHotspot(i) {
+      hsIndex = (i + HOTSPOTS.length) % HOTSPOTS.length;
+      const h = HOTSPOTS[hsIndex];
+      hsEls.forEach((el, j) => el.setAttribute('aria-pressed', String(j === hsIndex)));
+      $('[data-hs-num]').textContent = `${pad(hsIndex + 1)} / ${pad(HOTSPOTS.length)}`;
+      $('[data-hs-title]').textContent = h.title;
+      $('[data-hs-body]').textContent = h.body;
+      $('[data-hs-spec]').textContent = h.spec;
+      animateSwap(panelEl);
+    }
+    $('[data-hs-prev]').addEventListener('click', () => showHotspot(hsIndex - 1));
+    $('[data-hs-next]').addEventListener('click', () => showHotspot(hsIndex + 1));
+    showHotspot(0);
+  }
+
+  /* ---------------------------------------------------------------------
      Tier configurator
      --------------------------------------------------------------------- */
   const TIERS = [
@@ -172,11 +232,11 @@
     });
   };
 
-  const animateSwap = (el) => {
+  function animateSwap(el) {
     el.removeAttribute('data-animate');
     void el.offsetWidth; // restart animation
     el.setAttribute('data-animate', '');
-  };
+  }
 
   const renderTier = (index, focus = false) => {
     const t = TIERS[index];
