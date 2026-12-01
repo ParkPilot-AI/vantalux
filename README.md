@@ -20,7 +20,7 @@ Or open `index.html` directly in a browser.
 index.html        Page markup (nav, hero, philosophy, tiers, process, specs, CTA, footer, inquiry modal)
 css/styles.css    Design system tokens, layout, components, responsive rules
 js/main.js        Nav, scroll reveals, tier configurator, timeline progress, counters, multi-step inquiry form
-assets/           Favicon; img/ holds the theatre photograph (WebP + JPEG, 1280 & 2400 px)
+assets/           Favicon; img/ holds the hero theatre photograph (WebP + JPEG, 1280 & 2400 px)
 ```
 
 ## Design system
@@ -37,7 +37,6 @@ Typography: **Cinzel** (display), **Plus Jakarta Sans** (body), **JetBrains Mono
 
 ## Editing content
 
-- **Showcase markers** ("Anatomy of a Reference Theatre") are in the `HOTSPOTS` array in `js/main.js`; `x`/`y` are percentages of the photo. The spec figures there are illustrative — confirm against the real build.
 
 - **Tier data** (specs, room requirements, investment ranges, lead times) lives in the `TIERS` array at the top of the configurator block in `js/main.js`. Investment figures are indicative placeholders — confirm before launch.
 - **Contact details** in the footer are placeholders (`studio@vantalux.com`, `+44 (0)20 0000 0000`).
