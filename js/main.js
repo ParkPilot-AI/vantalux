@@ -116,10 +116,18 @@
       $('[data-hs-body]').textContent = h.body;
       $('[data-hs-spec]').textContent = h.spec;
       animateSwap(panelEl);
+      // On phones the photo pans: bring the selected marker to the centre.
+      const stage = $('[data-hs-stage]');
+      if (stage.scrollWidth > stage.clientWidth + 1) {
+        const left = (h.x / 100) * stage.scrollWidth - stage.clientWidth / 2;
+        stage.scrollTo({ left: Math.max(0, left), behavior: reduceMotion || !hsReady ? 'auto' : 'smooth' });
+      }
     }
+    let hsReady = false;
     $('[data-hs-prev]').addEventListener('click', () => showHotspot(hsIndex - 1));
     $('[data-hs-next]').addEventListener('click', () => showHotspot(hsIndex + 1));
     showHotspot(0);
+    hsReady = true;
   }
 
   /* ---------------------------------------------------------------------

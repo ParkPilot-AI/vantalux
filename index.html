@@ -187,18 +187,25 @@
         </header>
 
         <figure class="showcase__figure reveal">
-          <div class="showcase__stage">
+          <div class="showcase__stage" data-hs-stage>
+            <div class="showcase__media">
             <picture>
               <source type="image/webp" srcset="assets/img/theatre-1280.webp 1280w, assets/img/theatre-2400.webp 2400w" sizes="(max-width: 1240px) 100vw, 1240px" />
               <img class="showcase__img" src="assets/img/theatre-2400.jpg" srcset="assets/img/theatre-1280.jpg 1280w, assets/img/theatre-2400.jpg 2400w" sizes="(max-width: 1240px) 100vw, 1240px" width="2400" height="1340" loading="lazy" decoding="async" alt="A Vanta &amp; Lux private cinema: tiered velvet recliners and a lounge sofa face a widescreen projection screen, beneath a coffered starlight ceiling with warm cove lighting, framed by walnut millwork and fabric acoustic panels." />
             </picture>
             <div class="showcase__hotspots" data-hotspots></div>
+            </div>
           </div>
+          <p class="showcase__hint mono" aria-hidden="true">← SWIPE TO EXPLORE →</p>
           <figcaption class="showcase__panel" aria-live="polite">
-            <p class="mono gold showcase__panel-num" data-hs-num>01 / 07</p>
-            <h3 class="showcase__panel-title" data-hs-title></h3>
-            <p class="showcase__panel-body" data-hs-body></p>
-            <p class="showcase__panel-spec mono" data-hs-spec></p>
+            <div class="showcase__panel-head">
+              <p class="mono gold showcase__panel-num" data-hs-num>01 / 07</p>
+              <h3 class="showcase__panel-title" data-hs-title></h3>
+            </div>
+            <div class="showcase__panel-copy">
+              <p class="showcase__panel-body" data-hs-body></p>
+              <p class="showcase__panel-spec mono" data-hs-spec></p>
+            </div>
             <div class="showcase__nav">
               <button type="button" class="showcase__arrow" data-hs-prev aria-label="Previous feature">←</button>
               <button type="button" class="showcase__arrow" data-hs-next aria-label="Next feature">→</button>
